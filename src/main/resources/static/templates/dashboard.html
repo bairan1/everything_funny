@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人物品管理系统</title>
+    <style>
+        body { font-family: sans-serif; }
+        .container { display: flex; gap: 20px; }
+        .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    </style>
+</head>
+<body>
+    <h1>欢迎来到你的个人物品管理系统！</h1>
+
+    <div class="container">
+        <div class="card">
+            <h2>我的衣物</h2>
+            <ul>
+                <!-- Thymeleaf 语法: 遍历从 Controller 传来的 clothesList -->
+                <li th:each="cloth : ${clothesList}">
+                    <b th:text="${cloth.name}">T恤</b> (<span th:text="${cloth.brand}">品牌</span>)
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>我的食物</h2>
+            <ul>
+                <li th:each="food : ${foodsList}">
+                    <b th:text="${food.name}">苹果</b> - 卡路里: <span th:text="${food.calories}">95</span> kcal
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
